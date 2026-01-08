@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title> Калькулятор созданным Солехджон  </title>
+
+<style>
+/* ===== ДИЗАЙН ===== */
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.calculator {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  width: 260px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2 {
+  margin-bottom: 15px;
+}
+
+input {
+  width: 90%;
+  padding: 10px;
+  font-size: 18px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+button {
+  padding: 10px;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #4facfe;
+  color: white;
+}
+
+button:hover {
+  background: #00c6ff;
+}
+
+#result {
+  margin-top: 15px;
+  font-size: 20px;
+  font-weight: bold;
+  color: green;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+  <h2>Калькулятор</h2>
+
+  <input id="a" type="number" placeholder="Число 1">
+  <input id="b" type="number" placeholder="Число 2">
+
+  <div class="buttons">
+    <button onclick="calc('+')">+</button>
+    <button onclick="calc('-')">−</button>
+    <button onclick="calc('*')">×</button>
+    <button onclick="calc('/')">÷</button>
+  </div>
+
+  <p id="result">Результат:</p>
+</div>
+
+<script>
+/* ===== ЛОГИКА ===== */
+function calc(action) {
+  let a = Number(document.getElementById("a").value);
+  let b = Number(document.getElementById("b").value);
+  let res = 0;
+
+  if (action === '+') res = a + b;
+  if (action === '-') res = a - b;
+  if (action === '*') res = a * b;
+  if (action === '/') {
+    if (b === 0) {
+      document.getElementById("result").innerText = "Ошибка: деление на 0";
+      return;
+    }
+    res = a / b;
+  }
+
+  document.getElementById("result").innerText = "Результат: " + res;
+}
+</script>
+
+</body>
+</html>
